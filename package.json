@@ -10,7 +10,9 @@
     "report-links": "bash utility/report-links.sh",
     "check-issue": "bash utility/check-issue/check-issue.sh",
     "check-contrast": "node utility/check-contrast.js",
-    "check-anchors": "node utility/check-anchors.js"
+    "check-anchors": "node utility/check-anchors.js",
+    "elischolar": "node utility/elischolar/generate-import-xml.js",
+    "elischolar:validate": "xmllint --noout --schema utility/elischolar/schema/document-import.xsd utility/elischolar/out/*.xml"
   },
   "repository": {
     "type": "git",

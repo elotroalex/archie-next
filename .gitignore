@@ -12,3 +12,6 @@ missing-local.txt
 
 # Local deploy/server settings (see utility/deploy.env.example)
 utility/deploy.env
+
+# Generated EliScholar import XML (regenerate with `npm run elischolar`)
+utility/elischolar/out/

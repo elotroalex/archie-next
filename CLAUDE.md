@@ -185,6 +185,43 @@ Every run writes `log.md` at the repo root (gitignored, overwritten each run —
 
 Manual script only — not wired into CI.
 
+## EliScholar batch import
+
+The journal is mirrored at Yale's Digital Commons repository, EliScholar
+(`elischolar.library.yale.edu/archipelagosjournal/`). Metadata goes over as
+bepress batch-import XML, one file per issue; EliScholar pulls each PDF itself
+from the `fulltext-url` the XML points at, so no files are uploaded.
+
+```bash
+npm run elischolar                 # the current issue
+npm run elischolar -- issue03      # a named issue, or several
+npm run elischolar -- --all        # every issue
+npm run elischolar:validate        # check the output against the schema
+```
+
+Run it once an issue is complete and `check-issue` passes. Nothing needs editing
+when a new issue is added — issues, current issue and section ordering all come
+from `src/_data/issues.js` and the articles' front matter. Output goes to the
+gitignored `utility/elischolar/out/`; `utility/elischolar/schema/` holds tracked
+copies of bepress's `document-import.xsd` and `disciplines.xsd` for offline
+validation.
+
+**DOIs must be supplied or EliScholar mints its own.** It honours a DOI given on
+import and skips minting, which is what keeps articles' existing `10.7916/`
+Columbia DOIs authoritative. DOI is not a standard element in bepress's schema —
+it is a *custom* field, carried in `<fields>` as `<field name="doi" type="string">`,
+so `DOI_FIELD_NAME` in the generator has to match the field name configured on
+the journal at Yale's end. An article with an empty `doi:` gets a fresh Yale DOI
+instead; the generator lists those by name on every run.
+
+**`<author>` needs `xsi:type="individual"`.** The schema declares `<author>` as
+`AuthorName`, which holds only `email`/`institution` and cannot carry a name;
+names live on the derived `individual` type. Without the attribute nothing
+validates.
+
+`utility/elischolar/README.md` documents every field mapping and the three
+toggles at the top of the generator.
+
 ## Accessibility
 
 Site-wide landmark structure (`default.njk`): skip-to-content link → `<aside>` (sidebar) → `<header>` (masthead) → `<main id="main-content">` → `<footer>`. Footnote back-references get a localized `aria-label` via an Eleventy transform (`.eleventy.js`, `footnote-backref-label`) rather than at the markdown-it level, since Eleventy doesn't thread the page's `lang` into markdown-it's render `env`. The auto-generated table of contents (see below) gets its `<nav>` landmark labeled the same way (`toc-nav-label` transform) — any page with a TOC has two `<nav>` landmarks (sidebar + TOC), and both need distinct accessible names or `html-validate`'s `unique-landmark` rule fails.
