@@ -20,7 +20,7 @@ author:
   bio: >
     Kelsey Desir is a doctoral candidate in English at Duke University.
 - name: Grant Glass
-  shortname: Desir
+  shortname: Glass
   bio: >
     Grant Glass is a doctoral candidate in English at University of North Carolina, Chapel Hill.
 - name: Jane Harwell
