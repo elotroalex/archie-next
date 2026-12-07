@@ -56,7 +56,7 @@ so the back issues import consistently with the issue that is already up.
 | `abstract` | `abstract` (+ translations) | Same renderer as the published page, restricted to the tags `HtmlMarkupType` allows. |
 | `fpage` | position within the issue | bepress uses this as citation first page and to order the TOC. |
 | `fulltext-url` | `/assets/issueNN/slug.pdf` | Omitted where `pdf: false`. |
-| `document-type` | `section` | `introduction` / `article` / `project` / `review`. |
+| `document-type` | `section` | introduction → `introduction`; articles and interactives → `essay`; projects → `digital_project`; reviews → `digital_project_review` (confirmed with Digital Commons support, Dec 2026). Must be one of the types configured for the journal on EliScholar (`introduction`, `article`, `essay`, `digital_project`, `digital_project_review`, `project_review`, `retrospective`); the script refuses to run otherwise. Every file's header comment records the date it was generated and the mapping used — a file without that line predates the fix and must be regenerated, not uploaded. |
 | `fields` → `doi` | `doi` | The original Columbia DOI — see "DOIs" below. |
 | `source` | canonical article URL | The published page of record. |
 

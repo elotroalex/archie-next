@@ -77,15 +77,42 @@ const md = markdownIt({ html: true, linkify: true, typographer: true })
 // toc.njk's display order, which is also the order issue 9 was ingested in.
 const SECTION_ORDER = ["introduction", "articles", "interactives", "projects", "reviews"];
 
-// Lowercase bepress-style keys. Interactives are companion articles in every
-// other respect (see CLAUDE.md), so they import as articles.
+// The document types configured for this journal on EliScholar. These are
+// set per-journal at Yale's end, not by the schema (which types
+// <document-type> as a free string), so the import rejects anything else with
+// "Invalid document_type". If Yale changes the list, update it here.
+const VALID_DOCUMENT_TYPES = new Set([
+  "introduction",
+  "article",
+  "essay",
+  "digital_project",
+  "digital_project_review",
+  "project_review",
+  "retrospective",
+]);
+
+// section -> EliScholar document type. Interactives are companion articles in
+// every other respect (see CLAUDE.md), so they import as essays. Reviews are
+// reviews of digital projects: Digital Commons support (Benjamin Gaunt,
+// Dec 2026) confirmed digital_project and digital_project_review for these two
+// sections.
 const DOCUMENT_TYPE = {
   introduction: "introduction",
-  articles: "article",
-  interactives: "article",
-  projects: "project",
-  reviews: "review",
+  articles: "essay",
+  interactives: "essay",
+  projects: "digital_project",
+  reviews: "digital_project_review",
 };
+
+// Fail before writing anything if the mapping ever drifts from the list.
+for (const [section, type] of Object.entries(DOCUMENT_TYPE)) {
+  if (!VALID_DOCUMENT_TYPES.has(type)) {
+    throw new Error(
+      `DOCUMENT_TYPE maps section "${section}" to "${type}", which EliScholar does not accept. ` +
+        `Valid values: ${[...VALID_DOCUMENT_TYPES].join(", ")}`
+    );
+  }
+}
 
 const MONTHS = {
   january: "01", february: "02", march: "03", april: "04", may: "05", june: "06",
@@ -251,6 +278,9 @@ function collectIssue(issueKey) {
     if (!SECTION_ORDER.includes(d.data.section)) {
       throw new Error(`${issueKey}/${d.file}: unknown section "${d.data.section}"`);
     }
+    if (!DOCUMENT_TYPE[d.data.section]) {
+      throw new Error(`${issueKey}/${d.file}: section "${d.data.section}" has no EliScholar document type`);
+    }
   }
 
   docs.sort((a, b) => {
@@ -358,6 +388,9 @@ function documentXml(doc, issueKey, issueMeta, position) {
   return L.join("\n");
 }
 
+// Stamped into every file's header comment so a stale copy is easy to spot.
+const GENERATED_AT = new Date().toISOString().slice(0, 10);
+
 function buildIssue(issueKey) {
   const issueMeta = issues[issueKey];
   if (!issueMeta) throw new Error(`no such issue in src/_data/issues.js: ${issueKey}`);
@@ -369,7 +402,9 @@ function buildIssue(issueKey) {
     `<documents${xsi} version="1.0">`,
     `  <!-- archipelagos: a journal of Caribbean digital praxis (ISSN 2689-842X)`,
     `       ${issueMeta.title} - ${issueMeta.date} - publisher at time of publication: ${issueMeta.publisher}`,
-    `       ${docs.length} documents, generated from src/${issueKey}/ by utility/elischolar/generate-import-xml.js -->`,
+    `       ${docs.length} documents, generated ${GENERATED_AT} from src/${issueKey}/ by utility/elischolar/generate-import-xml.js`,
+    `       document types: ${Object.entries(DOCUMENT_TYPE).map(([k, v]) => `${k}=${v}`).join(", ")}`,
+    `       Files generated before 2026-12-07 carry an outdated type mapping: regenerate rather than reuse them. -->`,
   ];
   docs.forEach((doc, i) => out.push(documentXml(doc, issueKey, issueMeta, i + 1)));
   out.push("</documents>", "");
