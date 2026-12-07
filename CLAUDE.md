@@ -4,7 +4,7 @@
 
 **archipelagos** (`archipelagosjournal.org`) is a peer-reviewed, born-digital academic journal devoted to Caribbean digital humanities. It publishes scholarly essays, digital project exchanges, and project reviews. The journal is trilingual: English, Spanish, and French. ISSN: 2689-842X.
 
-This repository (`archie-next`) is a migration of the original Jekyll 4.x site to **Eleventy 3.x**. Issues 1–9 are integrated. The live domain `archipelagosjournal.org` still points to the old Jekyll site until final validation and cutover.
+This repository (`archie-next`) is the **Eleventy 3.x** rebuild of the original Jekyll 4.x site, and it is what `archipelagosjournal.org` now serves: the cutover went live on 2026-08-20, together with Issue 9. Issues 1–9 are integrated. Server details, deploy runbooks and incident notes live in the private companion repo `archie-ops`, never here.
 
 ## Architecture
 
