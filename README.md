@@ -55,7 +55,10 @@ Live site: [archipelagosjournal.org](http://archipelagosjournal.org)
 
    Verifies HTML validity, internal/external links, same-page anchor links, front-matter and i18n completeness, curly/smart quotation marks, image existence/alt text/minimum width, PDF existence, footnote anchor pairing, and an accessibility scan — see [Issue integrity check](#issue-integrity-check) and [Accessibility](#accessibility).
 
-9. **Commit and push** — GitHub Actions builds and deploys automatically.
+9. **Commit and push to `staging`** — GitHub Actions rebuilds the GitHub Pages
+   preview automatically. **Production is not deployed by CI and cannot be** —
+   publishing is `bash utility/prod.sh --go`, run by hand from `main`. See
+   [Deployment](#deployment).
 
 ---
 
