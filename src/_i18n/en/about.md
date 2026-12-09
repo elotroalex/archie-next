@@ -47,6 +47,7 @@ We provide DOIs for all articles. Citation information and DOIs can be found on 
 - Dublin Core (For general metadata needs)
 - Open Graph (For social media distribution)
 - Highwire Press (For Google Scholar)
+- [schema.org](https://schema.org/) / JSON-LD (For general-purpose search and discovery)
 
 Copies of articles will be archived on Yale University's repository [Eli Scholar](https://elischolar.library.yale.edu/archipelagosjournal/). We are also archived in LOCKSS.
 

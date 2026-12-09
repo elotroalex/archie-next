@@ -49,6 +49,7 @@ Proporcionamos DOIs para todos los artículos. La información de citas y los DO
 - Dublin Core (para uso general de metadatos)
 - Open Graph (para distribución en redes sociales)
 - Highwire Press (para Google Scholar)
+- [schema.org](https://schema.org/) / JSON-LD (para búsqueda y descubrimiento general)
 
 Se archivarán copias de los artículos en [Eli Scholar](https://elischolar.library.yale.edu/archipelagosjournal/), el repositorio de la Universidad de Yale. También estamos archivados en el sistema [LOCKSS](https://www.lockss.org/).
 
